@@ -1,2 +1,31 @@
-# nepal-may-2027
-Непал · 1–11 мая 2027 · Путешествие с йогой и медитацией · Клуб «Шуньята»
+# Непал с йогой и медитацией
+
+[Открыть сайт](https://utromaya-code.github.io/nepal-may-2027/) · [Проверить в мобильном размере](https://utromaya-code.github.io/nepal-may-2027/preview.html)
+
+Путешествие клуба «Шуньята» с Андреем Барановым, 1–11 мая 2027 года.
+
+Сайт статический. GitHub Pages публикует корень ветки main. Программа и условия находятся в index.html. При смене домена обновите canonical, og:image и адреса в JSON-LD, при изменении цен проверьте также метаданные. Кнопки ведут к черновику сообщения в Telegram. Данные посетителей сайт не собирает через формы.
+
+## Фотографии
+
+Архив клуба и фотографии из проектов travel-hub, Vsemaya и universal-yoga-nepal-2027. Снимки пейзажей иллюстрируют регион. Фотографии по маршруту с [Unsplash](https://unsplash.com/license) загружаются с CDN. Если они недоступны, отображаются архивные фотографии Непала.
+
+• [Raimond Klavins](https://unsplash.com/photos/boudhanath-stupa-in-kathmandu-city-KKm1ua7MSf0)
+
+• [Sanjeev Shakya](https://unsplash.com/photos/mountains-catch-the-sunrises-light-over-layers-mDa3U9d2NWw)
+
+• [Prayush Poudel](https://unsplash.com/photos/reflection-of-white-building-on-body-of-water-_u0xwFvj6Zs)
+
+• [ashok acharya](https://unsplash.com/photos/woman-in-sari-on-temple-steps-R5aiWZGlOVo)
+
+• [Jochen van Wylick](https://unsplash.com/photos/sunlight-over-dark-mountain-valley-h0yRhgu4nak)
+
+• [Polina Kneis](https://unsplash.com/photos/bronze-dragon-statue-and-prayer-wheels-with-a-man-rHs4O4jSXTc)
+
+• [Slava Auchynnikau](https://unsplash.com/photos/boudhanath-stupa-with-prayer-flags-and-birds-PrP8XD3yvsA)
+
+• [Slava Auchynnikau](https://unsplash.com/photos/mount-everest-illuminated-by-golden-sunrise-light-at-sunrise-ksglBz2VHQQ)
+
+• [Stan Tuladhar](https://unsplash.com/photos/ancient-temple-complex-with-ornate-architecture-under-blue-sky-HVL8YtWpAq8)
+
+Шрифты Manrope и Cormorant Garamond распространяются по SIL Open Font License, тексты лицензий сохранены в fonts/.
