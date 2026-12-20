@@ -116,10 +116,18 @@ details[open] summary,summary:hover{color:var(--accent)}
 .arrows button{width:50px;height:50px;border-radius:50%;border:1px solid #ffffffa8;display:grid;place-items:center;background:#0f282e40;transition:background var(--ease),color var(--ease)}
 .arrows button:hover{color:var(--deep);background:var(--cream)}
 .arrows svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.35}
-.host{grid-template-columns:38% 1fr;gap:10%}
-.host figure{padding:0 5%}
-.host img{aspect-ratio:.79;border-radius:48% 48% 4px 4px / 38% 38% 4px 4px}
-.host .role{color:var(--accent);margin-top:-14px}
+.profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9%;margin-top:clamp(38px,5vw,80px)}
+.profiles article{display:flex;flex-direction:column;align-items:flex-start}
+.profiles figure{width:clamp(215px,20vw,320px);align-self:center;margin:0 auto 32px}
+.profiles img{width:100%;height:auto;aspect-ratio:.82;border-radius:48% 48% 3px 3px / 39% 39% 3px 3px;object-position:50% 28%;background:var(--sand)}
+.profiles h3{font-size:clamp(40px,3.9vw,63px);align-self:center;text-align:center;text-wrap:balance}
+.profiles h3 em{color:var(--accent)}
+.profiles p{font-size:clamp(16px,1.2vw,18px);line-height:1.65}
+.profiles p+p{margin-top:16px}
+.profiles .role{color:var(--accent);text-align:center;align-self:center;margin-top:10px;margin-bottom:6px;font-size:16px}
+.profiles p:last-of-type{margin-bottom:25px}
+.profiles .link{margin-top:auto;font-size:16px}
+@media(min-width:761px) and (max-width:1050px){.profiles{gap:6%}.profiles h3{font-size:3.85vw}.profiles .role{min-height:3.2em}}
 .cost{background:var(--sand);padding-block:calc(var(--space)*.85)}
 .costhead span{font-size:20px}
 .prices{border-top:1px solid #cbc4b5;padding:44px 0 26px;gap:clamp(40px,9vw,160px)}
@@ -215,8 +223,7 @@ dialog li{margin-block:4px}
  .staylist p{font-size:16px}.staylist article{border-top:1px solid var(--line);padding-top:22px}
  .panorama{height:85vw}.panorama span{font-size:23px;text-wrap:balance}.arrows button{width:44px;height:44px}.arrows{gap:6px}
  .dphoto[alt^="Лумбини"]{object-position:50% 25%}
- .host figure{max-width:380px;width:84%;padding:0;justify-self:center}
- .host .role{margin-top:-11px}
+ .profiles{grid-template-columns:100%;gap:64px}.profiles figure{max-width:275px;width:70%;margin-bottom:22px}.profiles .link{font-size:15px}.profiles h3{font-size:clamp(35px,9.6vw,52px)}.profiles .role{font-size:15px;text-wrap:balance}
  .costhead{gap:14px}.costhead span{font-size:17px}
  .prices{flex-wrap:wrap;gap:25px 3%;padding:30px 0 17px}
  .prices div{width:48%}.prices strong{font-size:clamp(43px,11.2vw,62px)}
@@ -240,4 +247,3 @@ dialog li{margin-block:4px}
  .heading,.herofoot{position:static}h1{font-size:70px}.split,.schedule,.includes,.faq,.staylist{display:block}.wrap{width:100%;padding:15px 0;margin:0}.note,.daytext{margin-left:0}
  .retreat,.retreat p,.retreat em,.join,.cost{background:white;color:black}details{break-inside:avoid}summary{padding:10px 0}.daytext{padding:0 0 12px}h2{font-size:34px;margin:10px 0}h3{font-size:26px;margin:8px 0}.prices{padding:0} .prices strong{font-size:35px}.join>div{padding:30px}
 }
-

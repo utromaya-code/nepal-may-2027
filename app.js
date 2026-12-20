@@ -18,6 +18,7 @@ const caption = one('.dayvisual figcaption');
 const visual = one('.dayhero');
 const wide = window.matchMedia('(min-width:761px)');
 function fallback(img) {
+  if(img.closest('#adelina')){ img.closest('figure').hidden=true;return }
   if (!img.dataset.backup) return;
   const url = img.dataset.backup;
   delete img.dataset.backup;
@@ -112,4 +113,3 @@ gallery.addEventListener('touchend',e=>{
   if(Math.abs(dx)>55 && Math.abs(dx)>1.5*Math.abs(dy)) selectPhoto(dx<0?1:-1);
   touch=null;
 },{passive:true});
-
