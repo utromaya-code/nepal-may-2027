@@ -18,13 +18,19 @@ const caption = one('.dayvisual figcaption');
 const visual = one('.dayhero');
 const wide = window.matchMedia('(min-width:761px)');
 function fallback(img) {
+  if(img.closest('.stayphoto')){
+    img.hidden=true;
+    img.closest('.stayphoto').classList.add('art');
+    return;
+  }
+  if(img.closest('.asanas')) img.closest('figure').querySelector('figcaption').textContent='Утренняя практика в Непале, архив клуба';
   if(img.closest('#adelina')){ img.closest('figure').hidden=true;return }
   if (!img.dataset.backup) return;
   const url = img.dataset.backup;
   delete img.dataset.backup;
   img.alt = 'Непал, из архива клуба';
   if(img===visual) caption.textContent=img.alt;
-  if(img.closest('.panorama') && !img.closest('figure').hidden) one('.panorama span').textContent=img.alt;
+  if(img.closest('.panorama')) img.closest('figure').classList.add('archive');
   img.src=url;
 }
 document.querySelectorAll('img').forEach(img=>{
@@ -85,6 +91,11 @@ window.addEventListener('afterprint',()=>{folded?.forEach(d=>d.open=false)});
 
 
 const gallery=one('.panorama');
+gallery.querySelectorAll('a[href^="#may-"]').forEach(link=>link.addEventListener('click',()=>{
+  const day=one(link.hash);
+  day.open=true;
+  showPhoto(day);
+}));
 const pictures=Array.from(gallery.querySelectorAll('figure'));
 let shown=0;
 function selectPhoto(step) {
@@ -94,7 +105,7 @@ function selectPhoto(step) {
   next.hidden=false;
   const image=next.querySelector('img');
   image.loading='eager';
-  gallery.querySelector('span').textContent=image.alt;
+  gallery.querySelector('output').textContent=String(shown+1).padStart(2,'0')+' / '+String(pictures.length).padStart(2,'0');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) next.animate([{opacity:.55},{opacity:1}],{duration:300});
 }
 gallery.querySelector('.arrows').hidden=false;
@@ -105,11 +116,58 @@ gallery.addEventListener('keydown',e=>{
     selectPhoto(e.key==='ArrowRight'?1:-1);
   }
 });
-let touch;
-gallery.addEventListener('touchstart',e=>{ touch=e.touches.length===1?e.touches[0]:null },{passive:true});
-gallery.addEventListener('touchend',e=>{
-  if(!touch||!e.changedTouches.length)return;
-  const dx=e.changedTouches[0].screenX-touch.screenX,dy=e.changedTouches[0].screenY-touch.screenY;
-  if(Math.abs(dx)>55 && Math.abs(dx)>1.5*Math.abs(dy)) selectPhoto(dx<0?1:-1);
-  touch=null;
-},{passive:true});
+function swipe(element, change){
+  let touch;
+  element.addEventListener('touchstart',e=>{ touch=e.touches.length===1?e.touches[0]:null },{passive:true});
+  element.addEventListener('touchend',e=>{
+    if(!touch||!e.changedTouches.length)return;
+    const dx=e.changedTouches[0].screenX-touch.screenX,dy=e.changedTouches[0].screenY-touch.screenY;
+    if(Math.abs(dx)>55 && Math.abs(dx)>1.5*Math.abs(dy)) change(dx<0?1:-1);
+    touch=null;
+  },{passive:true});
+  element.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+}
+swipe(gallery,selectPhoto);
+
+const album=one('#hotelphotos');
+const frame=album.querySelector('.photoframe');
+const hotelImage=frame.querySelector('img');
+const failed=frame.querySelector('p');
+let photos=[],currentPhoto=0;
+function renderHotel(step){
+  currentPhoto=(currentPhoto+step+photos.length)%photos.length;
+  const source=photos[currentPhoto];
+  failed.hidden=true;
+  hotelImage.hidden=false;
+  hotelImage.alt=source.alt;
+  hotelImage.src=source.src;
+  album.querySelector('figcaption').textContent=(currentPhoto+1)+' / '+photos.length+'  ·  '+source.alt;
+}
+hotelImage.addEventListener('error',()=>{
+  hotelImage.hidden=true;
+  failed.hidden=false;
+});
+document.querySelectorAll('.stayphoto').forEach(opener=>{
+  if(!album.showModal) return;
+  opener.setAttribute('aria-haspopup','dialog');
+  opener.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    photos=[opener.querySelector('img'),...opener.querySelector('template').content.querySelectorAll('img')];
+    one('#hoteltitle').textContent=opener.closest('article').querySelector('h3').textContent;
+    album.querySelector('a').href=opener.href;
+    currentPhoto=photos[0].hidden?1:0;
+    renderHotel(0);
+    album.showModal();
+  });
+});
+album.querySelector('.close').addEventListener('click',()=>album.close());
+album.querySelectorAll('.arrows button').forEach((b,i)=>b.addEventListener('click',()=>renderHotel(i?1:-1)));
+album.addEventListener('click',e=>{if(e.target===album)album.close()});
+album.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    renderHotel(e.key==='ArrowRight'?1:-1);
+  }
+});
+swipe(frame,renderHotel);

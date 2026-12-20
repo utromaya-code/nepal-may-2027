@@ -111,7 +111,7 @@ details[open] summary,summary:hover{color:var(--accent)}
 .panorama figure:nth-child(5) img{object-position:center 38%}
 .panorama:after{background:linear-gradient(0deg,#071f27c9,transparent 36%);pointer-events:none}
 .galbar{position:absolute;left:var(--margin);right:var(--margin);bottom:6%;display:flex;align-items:center;gap:12px;justify-content:space-between;z-index:1;color:white}
-.panorama span{font:italic 33px/1.05 var(--serif);text-shadow:0 1px 7px #0009}
+
 .arrows{display:flex;gap:10px}
 .arrows button{width:50px;height:50px;border-radius:50%;border:1px solid #ffffffa8;display:grid;place-items:center;background:#0f282e40;transition:background var(--ease),color var(--ease)}
 .arrows button:hover{color:var(--deep);background:var(--cream)}
@@ -220,8 +220,8 @@ dialog li{margin-block:4px}
  summary time{min-width:3.9em;font-size:14px}
  .retreat figure{order:1}.retreat figure img{aspect-ratio:1.26}
  .staylist{margin-top:36px;gap:26px}.staylist small{margin:7px 0 10px}
- .staylist p{font-size:16px}.staylist article{border-top:1px solid var(--line);padding-top:22px}
- .panorama{height:85vw}.panorama span{font-size:23px;text-wrap:balance}.arrows button{width:44px;height:44px}.arrows{gap:6px}
+ .staylist p{font-size:16px}
+ .panorama{height:85vw}.arrows button{width:44px;height:44px}.arrows{gap:6px}
  .dphoto[alt^="Лумбини"]{object-position:50% 25%}
  .profiles{grid-template-columns:100%;gap:64px}.profiles figure{max-width:275px;width:70%;margin-bottom:22px}.profiles .link{font-size:15px}.profiles h3{font-size:clamp(35px,9.6vw,52px)}.profiles .role{font-size:15px;text-wrap:balance}
  .costhead{gap:14px}.costhead span{font-size:17px}
@@ -241,6 +241,144 @@ dialog li{margin-block:4px}
  .club{font-size:17px;gap:6px}.club svg{width:28px}.club small{font-size:7px}.headbook{padding:9px 10px}
  .herofoot p{font-size:30px}h2{font-size:42px}
 }
+
+/* Cover */
+:root{--saffron:#ffbb65;--accent:#a04427}
+.kicker,.staylist small,.staydate,.galbar output{font:700 12px/1.55 Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.kicker{color:var(--accent);margin-bottom:21px}
+.herofoot{bottom:8.4%;gap:27px}
+.herofoot p{font-size:clamp(38px,3.55vw,68px);line-height:1.02;letter-spacing:-.03em;text-shadow:0 2px 9px #0318247a}
+.herofoot em{color:#ffdb9e;white-space:nowrap}
+.byline{display:inline-block;font-size:clamp(15px,1.2vw,20px);margin-top:14px}
+.byline:hover{color:#ffe0a8}
+.actions,.programlink{display:flex;align-items:center;justify-content:center}
+.actions{gap:34px}
+.sun{background:var(--saffron);color:#132d32;padding-inline:32px}
+.sun:hover{background:#ffda9d}
+.programlink{gap:12px;font-weight:700;font-size:15px;padding:11px 0}
+.programlink svg{width:19px;transition:transform var(--ease)}
+.programlink:hover svg{transform:translateY(4px)}
+.heroedge{font-size:15px;bottom:4.4%}
+.heroedge strong{font-size:18px;margin-left:6px;color:#ffdda8}
+.scene img{filter:saturate(1.1)}
+.scene:after{background:linear-gradient(180deg,#051f2bc7 0%,#132d385c 22%,#3117080a 44%,transparent 54%,#05172870 71%,#041927bd 100%)}
+/* Photo essays */
+.panorama{height:clamp(535px,47vw,860px);isolation:isolate}
+.panorama:after{background:linear-gradient(90deg,#051e258c,transparent 83%),linear-gradient(0deg,#03161f8f,transparent 74%);z-index:0}
+.panorama figcaption{position:absolute;bottom:13%;left:max(var(--margin),calc((100% - 1296px)/2));width:min(57%,750px);font:inherit;color:var(--cream);z-index:1;margin:0}
+.panorama .kicker,.retreat .kicker{color:#ffce8c}
+.panorama h2{font-size:clamp(58px,6.1vw,110px);text-wrap:balance;line-height:.96}
+.panorama p{margin-top:20px;line-height:1.55;width:min(100%,465px);font-size:clamp(16px,1.28vw,20px)}
+.panorama figcaption a{display:inline-flex;align-items:center;gap:16px;font-size:16px;margin-top:26px;padding-bottom:4px;border-bottom:1px solid #ffffff99;font-weight:700}
+.panorama figcaption a:hover{color:var(--saffron)}
+.panorama figcaption span{font-size:19px}
+.galbar{left:auto;right:max(var(--margin),calc((100% - 1296px)/2));bottom:13%;gap:26px}
+.galbar output{font-size:14px;letter-spacing:.13em}
+.panorama .arrows button{background:#14353680}
+.panorama .arrows button:hover{background:var(--cream)}
+.panorama .archive:before{content:'Фото из архива клуба';position:absolute;top:22px;left:var(--margin);color:white;z-index:1;font-size:13px}
+.route{border-top:none;padding-block:52px}
+.retreat .link{color:#ffce8c;border-color:#ffce8c99}
+.retreat .link:hover{border-color:currentColor}
+.retreat .asanas img{object-position:50% 77%;aspect-ratio:.96}
+.retreat .asanas img[src="images/practice.webp"]{object-position:center}
+.retreat .asanas figcaption{font-size:21px}
+.retreat .story h2{margin-bottom:24px}
+.stay{padding-bottom:0}
+.stayhead{display:flex;align-items:center;gap:6%;justify-content:space-between}
+.stayhead p{max-width:420px;width:43%;font-size:16px}
+.staylist{gap:3%;margin-top:clamp(35px,4.6vw,80px)}
+.staylist article{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.stayphoto{width:100%;position:relative;display:block;aspect-ratio:1.19;overflow:hidden;background:var(--deep);cursor:zoom-in}
+.stayphoto img{width:100%;height:100%;transition:transform .65s ease}
+.stayphoto:hover img{transform:scale(1.04)}
+.stayphoto span{position:absolute;bottom:13px;right:13px;display:flex;align-items:center;gap:7px;padding:8px 13px;background:#092029cb;border:1px solid #f8e6c54d;color:var(--cream);font-size:13px;line-height:1.45;border-radius:30px}
+.stayphoto.art{background:var(--deep) url(images/hills.webp) center/cover no-repeat}
+.stayphoto.art:before{content:'Непал, архив клуба';position:absolute;inset:0;padding:16px;font-size:13px;color:white;background:linear-gradient(#0618249e,transparent)}
+.staylist small{margin:24px 0 10px;font-size:11px;color:var(--accent)}
+.staylist h3{font-size:clamp(32px,3.25vw,51px);margin:0 0 14px}
+.staylist p{font-size:clamp(16px,1.18vw,18px);margin-bottom:26px}
+.staydate{margin-top:auto;width:100%;padding-top:14px;border-top:1px solid var(--line);color:var(--accent);letter-spacing:.08em;font-size:13px}
+.host{border-top:1px solid var(--line);margin-top:calc(var(--space)*.7);padding-top:calc(var(--space)*.73)}
+#hotelphotos{width:min(1000px,95vw);max-width:none;max-height:95svh;padding:18px 24px;border-radius:4px;background:#0e292d;color:var(--paper)}
+#hotelphotos::backdrop{background:#04171cde}
+#hotelphotos h3{font-size:clamp(29px,3.5vw,45px)}
+body:has(dialog[open]){overflow:hidden}
+#hotelphotos .close{width:44px;height:44px;font-size:32px}
+#hotelphotos figure{margin:15px 0}
+.photoframe{display:grid;place-items:center;touch-action:pan-y pinch-zoom;background:#081f22}
+.photoframe img{height:min(61svh,635px);object-fit:contain}
+.photoframe p{padding:18px}
+#hotelphotos figcaption{font:400 15px/1.4 Manrope,Arial,sans-serif}
+#hotelphotos a{color:#ffd28d;border-color:#ffd28d88}
+#hotelphotos .arrows button{width:43px;height:43px}
+#hotelphotos .arrows button:hover{background:var(--cream)}
+#credits{width:min(565px,91vw)}
+#credits li{break-inside:avoid}
+@media(min-width:761px) and (max-width:1060px){
+ .stayhead{gap:3%}.stayhead h2{font-size:5.9vw}
+ .staylist h3{font-size:3.65vw}.staylist small{font-size:10px;letter-spacing:.075em}
+ .herofoot{bottom:12%}.heroedge{bottom:3%}
+ .retreat .split{gap:5%}.retreat .asanas img{aspect-ratio:.74}
+ .panorama figcaption{width:63%}.galbar{flex-direction:column;gap:12px}
+}
+@media(min-width:761px) and (max-height:770px){
+ .heading{top:16%}h1{font-size:min(20vw,28svh)}
+ .herofoot{gap:18px;bottom:9%}.byline{margin-top:9px}
+ .herofoot p{font-size:clamp(36px,3.2vw,44px)}.heroedge{bottom:3%}
+}
+@media(max-width:760px){
+ .heading{top:18%}
+ .herofoot{bottom:max(12%,84px);gap:24px;padding:0 5%}
+ .herofoot p{font-size:clamp(34px,8.5vw,46px);max-width:16ch;margin:auto;text-wrap:balance}
+ .herofoot p em{display:inline}
+ .byline{font-size:14px;line-height:1.5;max-width:28ch;text-wrap:balance;margin-top:13px}
+ .actions{gap:18px;flex-direction:column}
+ .actions .sun{padding-inline:34px;min-width:216px}
+ .programlink{padding:1px 0;font-size:14px;gap:8px}
+ .heroedge{font-size:13px;bottom:3.4%;padding-top:14px;align-items:center;line-height:1.5;letter-spacing:0}
+ .heroedge strong{font-size:15px;margin-left:3px}
+ .heroedge b{margin-inline:1px}
+ .heroedge a{text-align:right}
+ .scene:after{background:linear-gradient(180deg,#092331b5,#132d3854 25%,#12080705 40%,#041b2691 60%,#001825df 100%)}
+ .kicker{font-size:11px;margin-bottom:15px}
+ .panorama{height:clamp(530px,134vw,665px)}
+ .panorama:after{background:linear-gradient(0deg,#041a22ed 0%,#061c2670 68%,#0b182408 90%)}
+ .panorama figcaption{bottom:98px;width:calc(100% - 2 * var(--margin))}
+ .panorama h2{font-size:clamp(42px,11vw,60px);line-height:1.01}
+ .panorama p{margin-top:15px;font-size:15px}
+ .panorama figcaption a{margin-top:19px;font-size:14px}
+ .galbar{left:var(--margin);right:var(--margin);bottom:24px}
+ .galbar output{font-size:12px}
+ .route{padding-block:34px}
+ .retreat .asanas img{aspect-ratio:1.16}
+ .stayhead{display:block}
+ .stayhead p{width:100%;margin-top:16px}
+ .staylist{gap:42px}
+ .staylist article{border:0;padding:0}
+ .staylist small{margin:19px 0 8px}
+ .staylist h3{font-size:clamp(38px,9.6vw,49px);margin-bottom:10px}
+ .staylist p{margin-bottom:18px}
+ .stayphoto{aspect-ratio:1.38}
+ .staydate{padding-top:12px;font-size:12px}
+ .host{margin-top:65px;padding-top:65px}
+ #hotelphotos{padding:14px}
+ .photoframe img{height:min(49svh,75vw)}
+}
+@media(max-width:370px){
+ .herofoot p{font-size:30px}
+ .heroedge{font-size:11px}.heroedge strong{font-size:13px}
+ .byline{font-size:13px}
+}
+@media(max-height:695px) and (max-width:760px){
+ .heading{top:16%}.herofoot{gap:16px;bottom:77px}
+ .herofoot p{font-size:31px}
+ .byline{margin-top:8px}
+ .actions{gap:10px}.actions .sun{min-height:47px;padding-block:12px}
+ .heroedge{padding-top:12px}
+}
+@media print{.stayphoto,.herofoot .actions,.kicker,.programlink{display:none}.stayhead p{width:100%}.staylist article{break-inside:avoid}.staylist p{margin-bottom:8px}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
  .hero{height:auto;min-height:0;background:white;color:black}.scene,header,.heroedge,.herofoot a,.dayvisual,.postcard,.host figure,.panorama,.retreat figure,footer,.primary,#expand,dialog,.join>img,.join:after{display:none}

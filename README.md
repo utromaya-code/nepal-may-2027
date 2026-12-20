@@ -8,7 +8,7 @@
 
 ## Фотографии
 
-Портрет Аделины Ибатуллиной загружается со страницы [Московской школы йоги](https://mos-yoga.ru/ibatullina). Архив клуба и фотографии из проектов travel-hub, Vsemaya и universal-yoga-nepal-2027. Снимки пейзажей иллюстрируют регион. Фотографии по маршруту с [Unsplash](https://unsplash.com/license) загружаются с CDN. Если они недоступны, отображаются архивные фотографии Непала.
+Фотографии Аделины Ибатуллиной загружаются со страницы [Московской школы йоги](https://mos-yoga.ru/ibatullina). Архив клуба и фотографии из проектов travel-hub, Vsemaya и universal-yoga-nepal-2027. Снимки пейзажей иллюстрируют регион. Фотографии по маршруту с [Unsplash](https://unsplash.com/license) загружаются с CDN. Если они недоступны, отображаются архивные фотографии Непала.
 
 • [Raimond Klavins](https://unsplash.com/photos/boudhanath-stupa-in-kathmandu-city-KKm1ua7MSf0)
 
@@ -29,3 +29,9 @@
 • [Stan Tuladhar](https://unsplash.com/photos/ancient-temple-complex-with-ornate-architecture-under-blue-sky-HVL8YtWpAq8)
 
 Шрифты Manrope и Cormorant Garamond распространяются по SIL Open Font License, тексты лицензий сохранены в fonts/.
+
+## Проживание и источники
+
+Выбор гостиниц предварительный. В разделе проживания у каждой гостиницы есть три фотографии, источники указаны в подвале страницы. Изображения загружаются с сайтов [Dolmaling](https://hoteldolmaling.com/gallery/), [Hokke](https://hokkelumbini.com/gallery/) и [Neydo](https://neydohotel.com/). При получении новых снимков замените адреса в соответствующих блоках stayphoto и template.
+
+Истории опираются на материалы [монастыря Пальнге](https://hoteldolmaling.com/palnge-monastry/), [Hokke](https://hokkelumbini.com/about/), [Neydo](https://neydohotel.com/about/), [Holi Yoga](https://www.holiyoga.ru/ibatullina-adelina) и [интервью Аделины](https://sport24.ru/news/other/2021-07-17-adelina-ibatullina-intervyu-o-pyatiborye-vegetarianstve-olimpiade-planakh-na-budushcheye-urgante).
