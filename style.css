@@ -103,10 +103,19 @@ details[open] summary,summary:hover{color:var(--accent)}
 .staylist{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:60px}
 .staylist small{display:block;margin:13px 0 17px}
 .staylist p{font-size:.96em}
-.panorama{position:relative;height:clamp(360px,41vw,720px);overflow:hidden}
-.panorama img{height:100%;object-position:50% 54%}
-.panorama:after{background:linear-gradient(0deg,#0d221f6b,transparent 30%)}
-.panorama span{position:absolute;bottom:6%;left:var(--margin);z-index:1;font:italic 32px/1 var(--serif);color:white}
+.panorama{position:relative;height:clamp(360px,47vw,840px);overflow:hidden;background:var(--deep);touch-action:pan-y pinch-zoom}
+.panorama figure,.panorama img{height:100%;object-position:center}
+.panorama figure:first-child img{object-position:50% 21%}
+.panorama figure:nth-child(2) img{object-position:center 52%}
+.panorama figure:nth-child(3) img{object-position:center 48%}
+.panorama figure:nth-child(5) img{object-position:center 38%}
+.panorama:after{background:linear-gradient(0deg,#071f27c9,transparent 36%);pointer-events:none}
+.galbar{position:absolute;left:var(--margin);right:var(--margin);bottom:6%;display:flex;align-items:center;gap:12px;justify-content:space-between;z-index:1;color:white}
+.panorama span{font:italic 33px/1.05 var(--serif);text-shadow:0 1px 7px #0009}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1px solid #ffffffa8;display:grid;place-items:center;background:#0f282e40;transition:background var(--ease),color var(--ease)}
+.arrows button:hover{color:var(--deep);background:var(--cream)}
+.arrows svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.35}
 .host{grid-template-columns:38% 1fr;gap:10%}
 .host figure{padding:0 5%}
 .host img{aspect-ratio:.79;border-radius:48% 48% 4px 4px / 38% 38% 4px 4px}
@@ -204,7 +213,8 @@ dialog li{margin-block:4px}
  .retreat figure{order:1}.retreat figure img{aspect-ratio:1.26}
  .staylist{margin-top:36px;gap:26px}.staylist small{margin:7px 0 10px}
  .staylist p{font-size:16px}.staylist article{border-top:1px solid var(--line);padding-top:22px}
- .panorama{height:78vw}.panorama span{font-size:24px}
+ .panorama{height:85vw}.panorama span{font-size:23px;text-wrap:balance}.arrows button{width:44px;height:44px}.arrows{gap:6px}
+ .dphoto[alt^="Лумбини"]{object-position:50% 25%}
  .host figure{max-width:380px;width:84%;padding:0;justify-self:center}
  .host .role{margin-top:-11px}
  .costhead{gap:14px}.costhead span{font-size:17px}
@@ -230,3 +240,4 @@ dialog li{margin-block:4px}
  .heading,.herofoot{position:static}h1{font-size:70px}.split,.schedule,.includes,.faq,.staylist{display:block}.wrap{width:100%;padding:15px 0;margin:0}.note,.daytext{margin-left:0}
  .retreat,.retreat p,.retreat em,.join,.cost{background:white;color:black}details{break-inside:avoid}summary{padding:10px 0}.daytext{padding:0 0 12px}h2{font-size:34px;margin:10px 0}h3{font-size:26px;margin:8px 0}.prices{padding:0} .prices strong{font-size:35px}.join>div{padding:30px}
 }
+

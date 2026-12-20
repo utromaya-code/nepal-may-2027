@@ -23,7 +23,7 @@ function fallback(img) {
   delete img.dataset.backup;
   img.alt = 'Непал, из архива клуба';
   if(img===visual) caption.textContent=img.alt;
-  if(img.closest('.panorama')) one('.panorama span').hidden=true;
+  if(img.closest('.panorama') && !img.closest('figure').hidden) one('.panorama span').textContent=img.alt;
   img.src=url;
 }
 document.querySelectorAll('img').forEach(img=>{
@@ -81,4 +81,35 @@ credits.addEventListener('click',e=>{if(e.target===credits)credits.close()});
 let folded;
 window.addEventListener('beforeprint',()=>{folded=Array.from(document.querySelectorAll('details:not([open])'));folded.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>{folded?.forEach(d=>d.open=false)});
+
+
+const gallery=one('.panorama');
+const pictures=Array.from(gallery.querySelectorAll('figure'));
+let shown=0;
+function selectPhoto(step) {
+  pictures[shown].hidden=true;
+  shown=(shown+step+pictures.length)%pictures.length;
+  const next=pictures[shown];
+  next.hidden=false;
+  const image=next.querySelector('img');
+  image.loading='eager';
+  gallery.querySelector('span').textContent=image.alt;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) next.animate([{opacity:.55},{opacity:1}],{duration:300});
+}
+gallery.querySelector('.arrows').hidden=false;
+gallery.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>selectPhoto(i?1:-1)));
+gallery.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    selectPhoto(e.key==='ArrowRight'?1:-1);
+  }
+});
+let touch;
+gallery.addEventListener('touchstart',e=>{ touch=e.touches.length===1?e.touches[0]:null },{passive:true});
+gallery.addEventListener('touchend',e=>{
+  if(!touch||!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].screenX-touch.screenX,dy=e.changedTouches[0].screenY-touch.screenY;
+  if(Math.abs(dx)>55 && Math.abs(dx)>1.5*Math.abs(dy)) selectPhoto(dx<0?1:-1);
+  touch=null;
+},{passive:true});
 
