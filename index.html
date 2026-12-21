@@ -20,6 +20,15 @@
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_400Regular.woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=folio2">
 <link rel="stylesheet" href="journal.css?v=folio2">
+<style>
+#yoga{padding-bottom:var(--space);break-inside:avoid}
+#yoga .dateline{margin-bottom:1.35em;letter-spacing:.11em;color:var(--accent)}
+#yoga h2{text-wrap:balance}
+#yoga .story{text-wrap:pretty}
+@media (min-width:761px) and (max-width:960px){#yoga h2{font-size:5.5vw}}
+@media (max-width:380px){#yoga h2{font-size:12vw}}
+@media print{#yoga{padding:15px 0}#yoga .link{display:none}}
+</style>
 <script src="app.js?v=folio2" defer></script>
 <script src="route.js?v=folio2" defer></script>
 <script src="journal.js?v=folio2" defer></script>
@@ -63,7 +72,7 @@
 <h2>От ступы Боднатх<br> <em>до Лумбини</em></h2>
 <p>Утром в Катманду лавки ещё закрыты, а вокруг белого купола Боднатха уже идут люди. Кто-то перебирает чётки, кто-то крутит молитвенные барабаны. Вольёмся в этот поток и пройдём первый утренний круг.</p>
 <div class="features" id="features"><details><summary>Жизнь вокруг ступы и в неварских дворах<i aria-hidden="true"></i></summary><p>В Бхактапуре свернём с дворцовой площади туда, где мастера выставляют глиняную посуду сушиться на солнце. Обратим внимание на деревянные решётки окон и на то, как за узким проходом с улицы открывается целый жилой двор.</p></details>
-<details><summary>Йога с Аделиной и три ночи у монастыря<i aria-hidden="true"></i></summary><p>Занимаемся каждый день. В Парпинге останемся на три ночи, чтобы два полных дня провести без переездов. Утром займёмся хатха-йогой, вечером соберёмся на дыхательную практику и медитацию. Начать можно с нуля.</p></details>
+<details><summary>Йога с Аделиной и три ночи у монастыря<i aria-hidden="true"></i></summary><p>Практика будет каждый день. Начнём с мягкой йоги в дороге, а в Парпинге останемся на три ночи ради мини-ретрита. Можно присоединиться без опыта. <a class="link" href="#yoga">Как будем заниматься</a></p></details>
 <details><summary>Лумбини без долгой дороги в автобусе<i aria-hidden="true"></i></summary><p>Из Катманду в Бхайрахаву лететь около получаса. Дальше поедем к Священному саду на автобусе. Двух ночей в Лумбини хватит и на прогулку у храма Майя-Деви, и на поездку в древний Тилауракот.</p></details>
 <details><summary>Как увидеть горы без большого трека<i aria-hidden="true"></i></summary><p>К рассвету приедем в Нагаркот. В ясную погоду за холмами видны вершины Гималаев. Пойдём налегке, с собой только вещи на день. В Парпинге можно пройти часть лесной тропы к Чампадеви.</p></details></div>
 </div>
@@ -141,7 +150,7 @@
 </details>
 <details class="day" id="may-2">
 <summary><time datetime="2027-05-02">2 мая<small>Вс</small></time><span>Святыни долины Катманду</span><i aria-hidden="true"></i></summary>
-<div class="daytext"><img class="dphoto" src="images/stupa.webp" loading="lazy" decoding="async" alt="Сваямбху, Катманду"><p>Начнём с утренней практики. С холма Сваямбху посмотрим на город сверху, а потом пройдём через старые дворы площади Дурбар. У Пашупатинатха остановимся на берегу Багмати. Гид расскажет о ритуалах, которые мы увидим издалека. Вечером вернёмся к Боднатху.</p></div>
+<div class="daytext"><img class="dphoto" src="images/stupa.webp" loading="lazy" decoding="async" alt="Сваямбху, Катманду"><p>Начнём утро с мягкой йоги. Попробуем двигаться в ритме дыхания и заметить, где в теле осталось напряжение после перелёта. С холма Сваямбху посмотрим на город сверху, а потом пройдём через старые дворы площади Дурбар. У Пашупатинатха остановимся на берегу Багмати. Гид расскажет о ритуалах, которые мы увидим издалека. Вечером вернёмся к Боднатху.</p></div>
 </details>
 <details class="day" id="may-3">
 <summary><time datetime="2027-05-03">3 мая<small>Пн</small></time><span>Рассвет в Нагаркоте и прогулка по Бхактапуру</span><i aria-hidden="true"></i></summary>
@@ -161,7 +170,7 @@
 </details>
 <details class="day" id="may-7">
 <summary><time datetime="2027-05-07">7 мая<small>Пт</small></time><span>День практики в Парпинге</span><i aria-hidden="true"></i></summary>
-<div class="daytext"><img class="dphoto" src="https://images.unsplash.com/photo-1781637700433-b182946ddcef?auto=format&amp;fit=max&amp;w=1060&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Молитвенные барабаны в долине Катманду"><p>На рассвете можно присоединиться к монастырской службе. После йоги и завтрака прогуляемся по окрестностям Парпинга. Узнаем, почему сюда приезжают паломники из Тибета и какие местные предания связаны с Падмасамбхавой. После обеда оставим несколько часов для отдыха и самостоятельной практики.</p><p class="opt">Дополнительно можно сходить с монахом в пещеру Асура. По преданию, здесь медитировал Падмасамбхава.</p><a class="link feature-link" href="#monastery">Как проходит день в монастыре</a></div>
+<div class="daytext"><img class="dphoto" src="https://images.unsplash.com/photo-1781637700433-b182946ddcef?auto=format&amp;fit=max&amp;w=1060&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Молитвенные барабаны в долине Катманду"><p>Если утренняя служба открыта для гостей, на рассвете можно присоединиться к монахам. Сегодня позанимаемся йогой интенсивнее, чем в дни переездов. После завтрака прогуляемся по окрестностям Парпинга. Узнаем, почему сюда приезжают паломники из Тибета и какие местные предания связаны с Падмасамбхавой. После обеда оставим несколько часов для отдыха и самостоятельной практики.</p><p class="opt">Дополнительно можно сходить с монахом в пещеру Асура. По преданию, здесь медитировал Падмасамбхава.</p><a class="link feature-link" href="#monastery">Как проходит день в монастыре</a></div>
 </details>
 <details class="day" id="may-8">
 <summary><time datetime="2027-05-08">8 мая<small>Сб</small></time><span>Тропа на Чампадеви</span><i aria-hidden="true"></i></summary>
@@ -184,6 +193,19 @@
 <p class="note">Время выездов и порядок экскурсий могут меняться в зависимости от погоды, расписания рейсов и монастырских служб.</p>
 </section>
 
+<section class="wrap split" id="yoga" aria-labelledby="yoga-title">
+<div>
+<p class="dateline">Практика с Аделиной</p>
+<h2 id="yoga-title">Йога как способ <em>чувствовать глубже</em></h2>
+</div>
+<div class="story">
+<p>В дороге нас ждут мягкие практики, в которых дыхание вплетено в каждое движение. Аделина покажет, как соединить пранаяму с выполнением асан. Будем учиться замечать тонкие изменения в теле и в своём состоянии, чтобы полнее проживать впечатления от поездки.</p>
+<p>В Парпинге у нас будет два полных дня без переездов. Занятия станут интенсивнее. Успеем и попотеть на коврике, и побыть в тишине. Вечера посвятим пранаяме и двум видам медитации.</p>
+<p>В медитации с опорой будем возвращать внимание к чему-то одному, например к ощущению вдоха и выдоха. В медитации без опоры будем замечать звуки, мысли и ощущения, позволяя им приходить и уходить.</p>
+<a class="link" href="#adelina">Познакомиться с Аделиной</a>
+</div>
+</section>
+
 <section id="monastery" class="cloister" aria-labelledby="retreat-title">
 <div id="practice" class="wrap retreat-layout">
 <div class="retreat-intro">
@@ -198,7 +220,7 @@
 </article>
 <article class="moment" id="part-morning">
 <div class="moment-art"><figure><img src="https://optim.tildacdn.com/tild3730-3737-4863-b334-393237656133/-/contain/960x700/center/center/-/format/webp/IMG_6853.JPG.webp" data-backup="images/practice.webp" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="Аделина Ибатуллина во время занятия хатха-йогой"></figure><figure><img src="images/practice.webp" alt="Занятие на рассвете из архива клуба" loading="lazy" decoding="async"></figure></div>
-<div class="moment-body"><h3>Первая асана</h3><p>Попробуйте на вдохе медленно поднять руки. В какой момент вместе с ними поднимаются плечи? На занятии с Аделиной начнём с таких простых наблюдений. Для каждой позы можно выбрать подходящий вариант.</p><a class="link" href="#adelina">Познакомиться с Аделиной</a></div>
+<div class="moment-body"><h3>Первая асана</h3><p>Медленно поднимите руки на вдохе. В какой момент за ними потянулись плечи? Что изменится, если чуть замедлиться? С Аделиной понаблюдаем, где мы задерживаем дыхание и какие мышцы можно расслабить, оставаясь в асане.</p><a class="link" href="#adelina">Познакомиться с Аделиной</a></div>
 </article>
 <article class="moment" id="part-day">
 <div class="moment-art"><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Monks-1500x964.jpg" alt="Монахи Нейдо на подвесном мосту в Парпинге" referrerpolicy="no-referrer" data-backup="images/hills.webp" loading="lazy" decoding="async"></figure><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Neydo_hotel-687x1030.jpg" alt="Монастырь Нейдо в Парпинге" referrerpolicy="no-referrer" data-backup="images/stupa.webp" loading="lazy" decoding="async"></figure></div>
@@ -206,7 +228,7 @@
 </article>
 <article class="moment" id="part-dusk">
 <div class="moment-art"><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/PrayerFlags-1030x585.jpg" alt="Молитвенные флаги на закате в Нейдо" referrerpolicy="no-referrer" data-backup="images/hills.webp" loading="lazy" decoding="async"></figure><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Amitabha-Buddha-687x1030.jpg" alt="Статуя Будды Амитабхи в монастыре" referrerpolicy="no-referrer" data-backup="images/stupa.webp" loading="lazy" decoding="async"></figure></div>
-<div class="moment-body"><h3>Последний свет</h3><p>К вечеру снова расстелим коврики. Сначала понаблюдаем за дыханием, затем перейдём к пранаяме. После медитации оставим немного времени, чтобы побыть в тишине. Утром 9 мая соберёмся на последнюю практику перед дорогой в Катманду.</p><a class="link" href="#may-9">Как завершим ретрит 9 мая</a></div>
+<div class="moment-body"><h3>Последний свет</h3><p>Вечером соберёмся на пранаяму и медитацию. Попробуйте услышать самый далёкий звук за окном. А теперь прислушайтесь к тому, что звучит совсем рядом. Замечаете, как меняется внимание? После занятия оставим время, чтобы побыть в тишине.</p><a class="link" href="#may-9">Как завершим ретрит 9 мая</a></div>
 </article>
 <p class="extras">Йога и медитации с группой включены в стоимость. Поход в пещеру Асура с монахом и отдельное занятие с ним можно оплатить отдельно.</p>
 </div>
@@ -325,7 +347,7 @@
 </div></section>
 <section class="wrap faq" id="faq"><div class="ask"><h2>Перед <em>поездкой</em></h2><a class="link" href="https://t.me/vsemaya?text=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B8%20%D0%B2%20%D0%9D%D0%B5%D0%BF%D0%B0%D0%BB%201%E2%80%9311%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.%20" target="_blank" rel="noopener">Задать вопрос Андрею</a></div>
 <div>
-<details><summary>Подойдёт ли поездка новичку в йоге?<i aria-hidden="true"></i></summary><p>Да. Аделина покажет несколько вариантов асан. Можно сделать паузу, отдохнуть и вернуться к занятию, когда будете готовы. Если у вас есть вопросы о нагрузке, напишите нам до поездки.</p></details>
+<details><summary>Подойдёт ли поездка новичку в йоге?<i aria-hidden="true"></i></summary><p>Да. Начнём с простых движений и наблюдения за дыханием. В Парпинге нагрузка вырастет, и Аделина покажет варианты асан для разного уровня подготовки. В любой момент можно отдохнуть и вернуться к практике, когда будете готовы.</p></details>
 <details><summary>Будут ли видны Гималаи?<i aria-hidden="true"></i></summary><p>На рассвете в Нагаркоте в ясную погоду открывается вид на снежные вершины. В мае дымка и облака могут закрыть горы. В основной программе мы остаёмся в долине Катманду, на окрестных холмах и в Лумбини.</p></details>
 <details><summary>Насколько сложные прогулки?<i aria-hidden="true"></i></summary><p>В Бхактапуре много мощёных улиц и ступеней. Под Нагаркотом и в Парпинге выйдем на грунтовые тропы с подъёмами и спусками. Длинных переходов с рюкзаками и высокогорных ночёвок в программе нет. Поход по тропе Чампадеви можно пропустить.</p></details>
 <details><summary>Как проходит полёт к Эвересту?<i aria-hidden="true"></i></summary><p>На утро 10 мая можно отдельно заказать полёт с облётом района базового лагеря. Посадка в самом лагере не предусмотрена. Окончательный маршрут и возможность вылета определяет оператор по погоде и разрешениям. Для тех, кто остаётся в Катманду, это свободное утро. Вечером встречаемся всей группой.</p></details>
