@@ -21,7 +21,7 @@
     lum: [[27.4696,83.2759], 'Лумбини',5,'Утром заглянем в Священный сад. Здесь находятся храм Майя-Деви, колонна Ашоки и пруд Пушкарини.'],
     til: [[27.57845,83.0662], 'Тилауракот',5,'Увидим остатки древнего города, который связывают с юностью Сиддхартхи Гаутамы.'],
     kud: [[27.5282,83.0408], 'Кудан',5,'По преданию, здесь после просветления Будда встретился со своим отцом. Вечером вернёмся в Лумбини.'],
-    ev: [[28.0072,86.8594],'Эверест',10,'10 мая по желанию можно полететь к району базового лагеря за доплату. Вылет зависит от погоды и разрешений. Посадки в лагере нет.']
+    ev: [[28.0072,86.8594],'Эверест',10,'10 мая по желанию можно полететь в район базового лагеря за доплату. Вылет зависит от погоды и разрешений. Посадки в лагере нет.']
   };
   // The schematic remains usable if the map provider is unavailable.
   const areas = {
@@ -32,7 +32,7 @@
       via:{air:[24,65]}
     },
     valley:{
-      pins:{ktm:[26,27,'top'],nag:[80,22,'bottom'],bhak:[56,53,'bottom'],pha:[20,77,'bottom']},
+      pins:{ktm:[26,27,'top'],nag:[80,22,'top'],bhak:[56,53,'bottom'],pha:[20,77,'bottom']},
       paths:[['road','ktm','nag','bhak','ktm','pha']],
       copy:['В долине Катманду',3,'К рассвету 3 мая поднимемся в Нагаркот и через Бхактапур вернёмся в Катманду. На юге долины находится Парпинг. Туда приедем уже после Лумбини.']
     },
@@ -98,6 +98,8 @@
   function drawMap(){
     if(!map) return;
     group.clearLayers();
+    // A marker only has a DOM element once Leaflet has its first view.
+    fit();
     const L=window.L;
     for(const [kind,...ids] of areas[area].paths) {
       const path=ids.map(id=>points[id][0]);
@@ -115,7 +117,6 @@
       pin.setAttribute('aria-pressed',String(selected===key));
       pin.addEventListener('keydown',ev=>{if(ev.key===' '){ev.preventDefault();updatePanel(key)}});
     }
-    fit();
   }
   function fit(){
     if(!map) return;
@@ -170,7 +171,11 @@
         let w=frame.clientWidth;
         new ResizeObserver(()=>{if(frame.clientWidth!==w){w=frame.clientWidth;fit()}}).observe(frame);
       }
-    }catch{setView(false)}
+    }catch(error){
+      map=undefined;
+      setView(false);
+      console.warn('Дополнительная карта недоступна, показана схема.',error);
+    }
   }
   controls.hidden=false;
   controls.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>choose(btn.dataset.area)));
