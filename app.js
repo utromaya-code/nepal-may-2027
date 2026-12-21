@@ -7,7 +7,11 @@ function setMenu(open) {
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');
 }
-menu.addEventListener('click',()=>setMenu(!header.classList.contains('active')));
+menu.addEventListener('click',()=>{
+  const open=!header.classList.contains('active');
+  setMenu(open);
+  if(open) header.querySelector('nav a').focus({preventScroll:true});
+});
 document.addEventListener('click',event=>{if (!menu.contains(event.target)) setMenu(false)});
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape' && header.classList.contains('active')){setMenu(false);menu.focus()}
@@ -18,6 +22,7 @@ const caption = one('.dayvisual figcaption');
 const visual = one('.dayhero');
 const wide = window.matchMedia('(min-width:761px)');
 function fallback(img) {
+  if(img.closest('.place')) img.closest('.place').classList.add('substitute');
   if(img.closest('.stayphoto')){
     img.hidden=true;
     img.closest('.stayphoto').classList.add('art');
@@ -91,11 +96,7 @@ window.addEventListener('afterprint',()=>{folded?.forEach(d=>d.open=false)});
 
 
 const gallery=one('.panorama');
-gallery.querySelectorAll('a[href^="#may-"]').forEach(link=>link.addEventListener('click',()=>{
-  const day=one(link.hash);
-  day.open=true;
-  showPhoto(day);
-}));
+
 const pictures=Array.from(gallery.querySelectorAll('figure'));
 let shown=0;
 function selectPhoto(step) {
@@ -171,3 +172,45 @@ album.addEventListener('keydown',e=>{
   }
 });
 swipe(frame,renderHotel);
+
+// Keep the trip navigation available beyond the cover.
+const links=Array.from(header.querySelectorAll('nav a'));
+const anchors=links.map(a=>document.getElementById(a.hash.slice(1)));
+const progress=one('.reading');
+let scrolling=false;
+function updateNav(){
+  scrolling=false;
+  const height=document.documentElement.scrollHeight-window.innerHeight;
+  header.classList.toggle('compact',window.scrollY>90);
+  progress.style.transform='scaleX('+Math.min(1, Math.max(0, window.scrollY/Math.max(1,height)))+')';
+  const at=anchors.filter(s=>s && s.getBoundingClientRect().top<=window.innerHeight*.29).at(-1);
+  for(const a of links){
+    const active=at && a.hash==='#'+at.id && at.getBoundingClientRect().bottom>82;
+    if(active && !a.hasAttribute('aria-current'))a.setAttribute('aria-current','location');
+    if(!active && a.hasAttribute('aria-current'))a.removeAttribute('aria-current');
+  }
+}
+function requestNav(){
+  if(!scrolling){scrolling=true;requestAnimationFrame(updateNav)}
+}
+window.addEventListener('scroll',requestNav,{passive:true});
+window.addEventListener('resize',requestNav);
+window.addEventListener('pageshow',requestNav);
+document.addEventListener('toggle',requestNav,true);
+updateNav();
+const narrowNavigation=matchMedia('(max-width:1050px)');
+narrowNavigation.addEventListener('change',()=>setMenu(false));
+header.addEventListener('focusout',e=>{if(e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false)});
+document.querySelectorAll('a[href^="#may-"]').forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+  const day=document.getElementById(link.hash.slice(1));
+  if(!day)return;
+  day.open=true;
+  showPhoto(day);
+  requestAnimationFrame(()=>day.querySelector('summary').focus({preventScroll:true}));
+}));
+const printTrip=one('#print-trip');
+if(typeof window.print==='function'){
+  printTrip.hidden=false;
+  printTrip.addEventListener('click',()=>window.print());
+}

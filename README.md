@@ -35,3 +35,11 @@
 Выбор гостиниц предварительный. В разделе проживания у каждой гостиницы есть три фотографии, источники указаны в подвале страницы. Изображения загружаются с сайтов [Dolmaling](https://hoteldolmaling.com/gallery/), [Hokke](https://hokkelumbini.com/gallery/) и [Neydo](https://neydohotel.com/). При получении новых снимков замените адреса в соответствующих блоках stayphoto и template.
 
 Истории опираются на материалы [монастыря Пальнге](https://hoteldolmaling.com/palnge-monastry/), [Hokke](https://hokkelumbini.com/about/), [Neydo](https://neydohotel.com/about/), [Holi Yoga](https://www.holiyoga.ru/ibatullina-adelina) и [интервью Аделины](https://sport24.ru/news/other/2021-07-17-adelina-ibatullina-intervyu-o-pyatiborye-vegetarianstve-olimpiade-planakh-na-budushcheye-urgante).
+
+## Маршрут
+
+Разделы мест, программы по дням и условий участия редактируются в index.html. Карточки и точки на карте открывают нужный день по ссылке #may-N. Порядок ночёвок, цены, даты и опции нужно сверять с основной программой. Фотогалерея находится после ведущих.
+
+В route.js три вида карты. Названия, координаты и ссылки на дни хранятся в points. Линии условные и не подходят для навигации. Географический слой использует [Leaflet 1.9.4](https://leafletjs.com/) и [OpenStreetMap](https://www.openstreetmap.org/copyright) с указанием авторства. Скрипт и стили загружаются с CDN при приближении к карте. При недоступности внешних ресурсов сайт показывает встроенную схему. Не отключайте заголовок Referer для картографических плиток. См. [условия сервиса](https://operations.osmfoundation.org/policies/tiles/).
+
+Для проверки вёрстки откройте preview.html и выберите ширину экрана. После обновления ресурсов измените параметр версии в index.html и preview.html.
