@@ -18,9 +18,11 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" as="font" type="font/woff" href="fonts/CormorantGaramond_400Regular.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/Manrope_400Regular.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=valley2">
-<script src="app.js?v=valley2" defer></script>
-<script src="route.js?v=valley2" defer></script>
+<link rel="stylesheet" href="style.css?v=folio1">
+<link rel="stylesheet" href="journal.css?v=folio1">
+<script src="app.js?v=folio1" defer></script>
+<script src="route.js?v=folio1" defer></script>
+<script src="journal.js?v=folio1" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TouristTrip","name":"Непал с йогой и медитацией","description":"С 1 по 11 мая 2027 года. Катманду, Нагаркот, Бхактапур, Лумбини и Парпинг.","url":"https://utromaya-code.github.io/nepal-may-2027/","image":"https://utromaya-code.github.io/nepal-may-2027/images/nepal.jpg","provider":{"@type":"Organization","name":"Клуб путешествий Шуньята","url":"https://shunyata-club.ru/"},"offers":[{"@type":"Offer","priceCurrency":"EUR","price":"1900","name":"Первые пять мест","url":"https://utromaya-code.github.io/nepal-may-2027/#price"},{"@type":"Offer","priceCurrency":"EUR","price":"2200","name":"Основная стоимость","url":"https://utromaya-code.github.io/nepal-may-2027/#price"}]}
 </script>
@@ -31,7 +33,7 @@
 <div class="topbar wide">
 <a href="https://shunyata-club.ru/" class="club" aria-label="Клуб путешествий Шуньята"><svg width="42" height="42" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21" pathLength="100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 100" transform="rotate(-48 25 25)"/></svg><span>Шуньята<small>клуб путешествий</small></span></a>
 <nav id="nav" aria-label="Навигация по путешествию">
-<a href="#intro">О поездке</a><a href="#locations">Места</a><a href="#map">Карта</a><a href="#days">Программа</a><a href="#practice">Практики</a><a href="#stay">Отели</a><a href="#team">Ведущие</a><a href="#price">Цена</a><a href="#faq">Вопросы</a>
+<a href="#intro">О поездке</a><a href="#locations">Места</a><a href="#map">Карта</a><a href="#days">Программа</a><a href="#monastery">Мини-ретрит</a><a href="#everest">Эверест</a><a href="#stay">Отели</a><a href="#team">Ведущие</a><a href="#price">Цена</a><a href="#faq">Вопросы</a>
 </nav>
 <a class="headbook" href="#join">Записаться</a>
 <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
@@ -43,9 +45,9 @@
 <div class="scene" aria-hidden="true">
 <img src="images/himalaya.webp" alt="" width="1290" height="730" fetchpriority="high">
 </div>
-<div class="heading"><p>1–11 мая 2027</p><h1 id="title">Непал</h1></div>
+<div class="sky"><div class="heading"><p>1–11 мая 2027</p><h1 id="title">Непал</h1></div></div>
 <div class="herofoot">
-<div><p><span>Йога, медитация</span> <span>и три ночи</span> <em>у монастыря</em></p>
+<div><p><span>Йога, медитация</span> <span>и три ночи</span> <a href="#monastery"><em>у монастыря</em></a></p>
 <a class="byline" href="#team">С Аделиной Ибатуллиной и Андреем Барановым</a></div>
 <div class="actions">
 <a class="primary sun" href="https://t.me/vsemaya?text=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D0%B5%20%D0%B2%20%D0%9D%D0%B5%D0%BF%D0%B0%D0%BB%201%E2%80%9311%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0." target="_blank" rel="noopener">Хочу в Непал <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="21" height="21"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
@@ -65,12 +67,18 @@
 <details><summary>Лумбини без долгой дороги в автобусе<i aria-hidden="true"></i></summary><p>Из Катманду в Бхайрахаву лететь около получаса. Дальше поедем к Священному саду на автобусе. Двух ночей в Лумбини хватит и на прогулку у храма Майя-Деви, и на поездку в древний Тилауракот.</p></details>
 <details><summary>Как увидеть горы без большого трека<i aria-hidden="true"></i></summary><p>К рассвету приедем в Нагаркот. В ясную погоду за холмами видны вершины Гималаев. Пойдём налегке, с собой только вещи на день. В Парпинге можно пройти часть лесной тропы к Чампадеви.</p></details></div>
 </div>
-<figure class="postcard"><img src="images/stupa.webp" loading="lazy" decoding="async" alt="Бело-золотая ступа Сваямбху в Катманду"><figcaption>Сваямбху, Катманду</figcaption></figure>
+<figure class="postcard">
+<div class="print-stack"><img src="images/hills.webp" loading="lazy" alt="" decoding="async"><img src="images/stupa.webp" loading="lazy" decoding="async" alt="Ступа Сваямбху в Катманду"></div>
+<figcaption>Сваямбху, Катманду</figcaption>
+<button type="button" class="open-prints" aria-haspopup="dialog" aria-controls="prints" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5"/></svg>Открытки для сторис</button></figure>
 </section>
 
 <section id="locations" class="wrap locations">
-<h2>Куда <em>поедем</em></h2>
-<div class="places"><a href="#may-1" class="place"><img src="https://images.unsplash.com/photo-1611516491426-03025e6043c8?auto=format&amp;fit=max&amp;w=860&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt=""><div><small>1, 2 и 9–11 мая</small><h3>Катманду</h3><p>Обойдём ступу Боднатх вместе с паломниками</p></div></a>
+<div class="place-heading"><h2>Куда <em>поедем</em></h2><div class="place-controls arrows" hidden>
+<button type="button" aria-label="Предыдущее место"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+<button type="button" aria-label="Следующее место"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+</div></div>
+<div class="places" id="places-list"><a href="#may-1" class="place"><img src="https://images.unsplash.com/photo-1611516491426-03025e6043c8?auto=format&amp;fit=max&amp;w=860&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt=""><div><small>1, 2 и 9–11 мая</small><h3>Катманду</h3><p>Обойдём ступу Боднатх вместе с паломниками</p></div></a>
 <a href="#may-3" class="place"><img src="https://images.unsplash.com/photo-1787948387150-63b06a9b2781?auto=format&amp;fit=max&amp;w=860&amp;q=82" data-backup="images/hills.webp" loading="lazy" decoding="async" alt=""><div><small>3 мая</small><h3>Нагаркот</h3><p>Рассвет на гребне холма и тропа в сторону Каттике</p></div></a>
 <a href="#may-3" class="place"><img src="https://images.unsplash.com/photo-1775707990710-c18a44fc519b?auto=format&amp;fit=max&amp;w=860&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt=""><div><small>3 мая</small><h3>Бхактапур</h3><p>Неварские дворы, храм Ньятапола и площадь Гончаров</p></div></a>
 <a href="#may-5" class="place"><img src="https://images.unsplash.com/photo-1578235107258-f6e405a4ffc0?auto=format&amp;fit=max&amp;w=860&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt=""><div><small>4–6 мая</small><h3>Лумбини</h3><p>Священный сад и место рождения Будды</p></div></a>
@@ -153,7 +161,7 @@
 </details>
 <details class="day" id="may-7">
 <summary><time datetime="2027-05-07">7 мая<small>Пт</small></time><span>День практики в Парпинге</span><i aria-hidden="true"></i></summary>
-<div class="daytext"><img class="dphoto" src="https://images.unsplash.com/photo-1781637700433-b182946ddcef?auto=format&amp;fit=max&amp;w=1060&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Молитвенные барабаны в долине Катманду"><p>На рассвете можно присоединиться к монастырской службе. После йоги и завтрака прогуляемся по окрестностям Парпинга. Узнаем, почему сюда приезжают паломники из Тибета и какие местные предания связаны с Падмасамбхавой. После обеда оставим несколько часов для отдыха и самостоятельной практики.</p><p class="opt">Дополнительно можно сходить с монахом в пещеру Асура. По преданию, здесь медитировал Падмасамбхава.</p></div>
+<div class="daytext"><img class="dphoto" src="https://images.unsplash.com/photo-1781637700433-b182946ddcef?auto=format&amp;fit=max&amp;w=1060&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Молитвенные барабаны в долине Катманду"><p>На рассвете можно присоединиться к монастырской службе. После йоги и завтрака прогуляемся по окрестностям Парпинга. Узнаем, почему сюда приезжают паломники из Тибета и какие местные предания связаны с Падмасамбхавой. После обеда оставим несколько часов для отдыха и самостоятельной практики.</p><p class="opt">Дополнительно можно сходить с монахом в пещеру Асура. По преданию, здесь медитировал Падмасамбхава.</p><a class="link feature-link" href="#monastery">Как проходит день в монастыре</a></div>
 </details>
 <details class="day" id="may-8">
 <summary><time datetime="2027-05-08">8 мая<small>Сб</small></time><span>Тропа на Чампадеви</span><i aria-hidden="true"></i></summary>
@@ -165,7 +173,7 @@
 </details>
 <details class="day" id="may-10">
 <summary><time datetime="2027-05-10">10 мая<small>Пн</small></time><span>Катманду или полёт к Эвересту</span><i aria-hidden="true"></i></summary>
-<div class="daytext"><img class="dphoto" src="https://images.unsplash.com/photo-1778003586047-69c68f764af5?auto=format&amp;fit=max&amp;w=1060&amp;q=82" data-backup="images/himalaya.webp" loading="lazy" decoding="async" alt="Эверест, дополнительная экскурсия"><p>Утро можно провести в городе, заглянуть на рынок за специями или ещё раз обойти ступу. Во второй половине дня соберёмся вместе на заключительную практику. За прощальным ужином обсудим, что хочется увезти с собой и как продолжать занятия дома.</p><p class="opt">По желанию утром можно полететь на вертолёте к Эвересту. Это отдельная экскурсия с облётом базового лагеря. Вылет зависит от погоды и разрешений.</p></div>
+<div class="daytext"><img class="dphoto" src="https://images.unsplash.com/photo-1778003586047-69c68f764af5?auto=format&amp;fit=max&amp;w=1060&amp;q=82" data-backup="images/himalaya.webp" loading="lazy" decoding="async" alt="Эверест, дополнительная экскурсия"><p>Утро можно провести в городе, заглянуть на рынок за специями или ещё раз обойти ступу. Во второй половине дня соберёмся вместе на заключительную практику. За прощальным ужином обсудим, что хочется увезти с собой и как продолжать занятия дома.</p><p class="opt">По желанию утром можно полететь на вертолёте к Эвересту. Это отдельная экскурсия с облётом базового лагеря. Вылет зависит от погоды и разрешений.</p><a class="link feature-link" href="#everest">Подробнее о полёте</a></div>
 </details>
 <details class="day" id="may-11">
 <summary><time datetime="2027-05-11">11 мая<small>Вт</small></time><span>Вылет домой</span><i aria-hidden="true"></i></summary>
@@ -176,19 +184,50 @@
 <p class="note">Время выездов и порядок экскурсий могут меняться в зависимости от погоды, расписания рейсов и монастырских служб.</p>
 </section>
 
-<section id="practice" class="retreat">
-<div class="wrap split">
-<figure class="asanas"><img src="https://optim.tildacdn.com/tild3730-3737-4863-b334-393237656133/-/contain/960x700/center/center/-/format/webp/IMG_6853.JPG.webp" data-backup="images/practice.webp" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="Аделина Ибатуллина во время занятия хатха-йогой"><figcaption>Аделина Ибатуллина, хатха-йога</figcaption></figure>
-<div class="story"><div class="kicker">6–9 мая  /  Мини-ретрит</div><h2>Три ночи<br><em>в Парпинге</em></h2>
-<p>Два полных дня без переездов. Если монастырь открыт для гостей, до завтрака можно послушать, как монахи читают молитвы. Затем встретимся на ковриках.</p>
-<p>На вдохе медленно поднимем руки. В какой момент напрягаются плечи? Удаётся ли дышать свободно? Аделина покажет несколько вариантов одной асаны, и каждый сможет выбрать свой.</p>
-<p>После завтрака можно уйти с группой по тропе к Чампадеви или взять книгу и остаться у монастыря. К вечеру соберёмся на пранаяму и медитацию.</p>
-<a href="#adelina" class="link">Познакомиться с Аделиной</a></div>
+<section id="monastery" class="cloister" aria-labelledby="retreat-title">
+<div id="practice" class="wrap retreat-layout">
+<div class="retreat-intro">
+<p class="dateline">Парпинг <span>6–9 мая</span></p>
+<h2 id="retreat-title">Три дня<br><em>в монастыре</em></h2>
+<p>На три ночи поселимся в Парпинге. Планируем жить в отеле на территории монастыря Нейдо. Два полных дня, 7 и 8 мая, проведём здесь без переездов.</p>
+</div>
+<div class="moments" aria-label="Время дня в Парпинге" hidden><button type="button" id="time-dawn" aria-controls="part-dawn">Рассвет</button><button type="button" id="time-morning" aria-controls="part-morning">Утро</button><button type="button" id="time-day" aria-controls="part-day">День</button><button type="button" id="time-dusk" aria-controls="part-dusk">Вечер</button></div>
+<article class="moment" id="part-dawn">
+<div class="moment-art"><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Monks-1500x964.jpg" alt="Монахи перед расписными дверями Нейдо" referrerpolicy="no-referrer" data-backup="images/stupa.webp" loading="lazy" decoding="async"></figure><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Neydo-about-687x1030.jpg" alt="Книга с молитвами в руках монаха" referrerpolicy="no-referrer" data-backup="images/stupa.webp" loading="lazy" decoding="async"></figure></div>
+<div class="moment-body"><h3>Пока долина спит</h3><p>В пять утра в Нейдо начинается пуджа. Монахи читают молитвы на тибетском, вступают барабаны и длинные трубы. Если служба открыта для гостей, можно тихо сесть у входа и послушать.</p><a class="link" href="#may-7">Посмотреть день 7 мая</a></div>
+</article>
+<article class="moment" id="part-morning">
+<div class="moment-art"><figure><img src="https://optim.tildacdn.com/tild3730-3737-4863-b334-393237656133/-/contain/960x700/center/center/-/format/webp/IMG_6853.JPG.webp" data-backup="images/practice.webp" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="Аделина Ибатуллина во время занятия хатха-йогой"></figure><figure><img src="images/practice.webp" alt="Занятие на рассвете из архива клуба" loading="lazy" decoding="async"></figure></div>
+<div class="moment-body"><h3>Первая асана</h3><p>Попробуйте на вдохе медленно поднять руки. В какой момент вместе с ними поднимаются плечи? На занятии с Аделиной начнём с таких простых наблюдений. Для каждой позы можно выбрать подходящий вариант.</p><a class="link" href="#adelina">Познакомиться с Аделиной</a></div>
+</article>
+<article class="moment" id="part-day">
+<div class="moment-art"><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Getting-here-1030x687.jpg" alt="Холмы вокруг монастыря Нейдо" referrerpolicy="no-referrer" data-backup="images/hills.webp" loading="lazy" decoding="async"></figure><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Neydo_hotel-687x1030.jpg" alt="Монастырь Нейдо в Парпинге" referrerpolicy="no-referrer" data-backup="images/stupa.webp" loading="lazy" decoding="async"></figure></div>
+<div class="moment-body"><h3>Среди сосен</h3><p>7 мая пройдём по окрестностям Парпинга. На следующее утро можно выйти на лесную тропу в сторону Чампадеви. А можно остаться в Нейдо, взять с собой книгу и сидеть на балконе до обеда.</p><a class="link" href="#may-8">О прогулке 8 мая</a></div>
+</article>
+<article class="moment" id="part-dusk">
+<div class="moment-art"><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/PrayerFlags-1030x585.jpg" alt="Молитвенные флаги на закате в Нейдо" referrerpolicy="no-referrer" data-backup="images/hills.webp" loading="lazy" decoding="async"></figure><figure><img src="https://neydohotel.com/wp-content/uploads/2026/07/Amitabha-Buddha-687x1030.jpg" alt="Статуя Будды Амитабхи в монастыре" referrerpolicy="no-referrer" data-backup="images/stupa.webp" loading="lazy" decoding="async"></figure></div>
+<div class="moment-body"><h3>Последний свет</h3><p>К вечеру снова расстелим коврики. Сначала понаблюдаем за дыханием, затем перейдём к пранаяме. После медитации оставим немного времени, чтобы побыть в тишине. Утром 9 мая соберёмся на последнюю практику перед дорогой в Катманду.</p><a class="link" href="#may-9">Как завершим ретрит 9 мая</a></div>
+</article>
+<p class="extras">Йога и медитации с группой включены в стоимость. Поход в пещеру Асура с монахом и отдельное занятие с ним можно заказать за доплату.</p>
+</div>
+</section>
+<section class="summit" id="everest" aria-labelledby="peak-title">
+<img src="https://images.unsplash.com/photo-1778003586047-69c68f764af5?auto=format&amp;fit=max&amp;w=2200&amp;q=82" data-backup="images/himalaya.webp" loading="lazy" decoding="async" alt="Вершина Эвереста в первых лучах солнца">
+<div class="wrap peak-frame">
+<div class="peak-head">
+<p class="dateline">10 мая <span>По желанию, за доплату</span></p>
+<h2 id="peak-title">Эверест</h2>
+</div>
+<div class="peak-foot">
+<div><h3>На вертолёте к&nbsp;базовому лагерю</h3>
+<p>Утром можно вылететь из Катманду в сторону Эвереста. С высоты видны ледники и гребни Гималаев. Маршрут и сам вылет зависят от погоды и разрешений. Посадки в базовом лагере нет.</p></div>
+<div class="peak-links"><a href="https://t.me/vsemaya?text=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D0%BF%D0%BE%D0%BB%D1%91%D1%82%D0%B0%20%D0%BA%20%D0%AD%D0%B2%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%83%2010%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0%20%D0%B2%D0%BE%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D0%B8%20%D0%B2%20%D0%9D%D0%B5%D0%BF%D0%B0%D0%BB." class="primary light" target="_blank" rel="noopener">Узнать цену полёта</a><a class="link" href="#may-10">Если останусь в Катманду</a></div>
+</div>
 </div>
 </section>
 <section id="stay" class="wrap stay">
 <div class="stayhead"><h2>Где будем <em>жить</em></h2>
-<p>Мы предварительно выбрали три отеля. Сейчас согласовываем размещение группы, поэтому отели и категории номеров могут измениться.</p></div>
+<p>Мы предварительно выбрали три отеля. Размещение группы согласовываем, поэтому отели и категории номеров могут измениться.</p></div>
 <div class="staylist">
 <article>
 <a href="https://hoteldolmaling.com/palnge-monastry/" class="stayphoto" target="_blank" rel="noopener" aria-label="Фотографии Hotel Dolmaling">
@@ -251,8 +290,8 @@
 <figure ><img src="https://images.unsplash.com/photo-1578235107258-f6e405a4ffc0?auto=format&amp;fit=max&amp;w=1920&amp;q=82" data-backup="images/hills.webp" loading="lazy" decoding="async" alt="Храм Майя-Деви, Лумбини"><figcaption><div class="kicker">5 мая  /  Лумбини</div><h2>Утро там, где родился Будда</h2><p>Придём в Священный сад до жары. Сядем в тени деревьев у пруда Пушкарини и проведём несколько минут в тишине.</p><a href="#may-5">Программа на 5 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
 <figure hidden><img src="https://images.unsplash.com/photo-1611516491426-03025e6043c8?auto=format&amp;fit=max&amp;w=1920&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Ступа Боднатх, Катманду"><figcaption><div class="kicker">1 мая  /  Катманду</div><h2>Первый круг у ступы</h2><p>Пройдём с паломниками вокруг Боднатха и поднимемся на террасу, чтобы увидеть площадь сверху.</p><a href="#may-1">Программа на 1 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
 <figure hidden><img src="https://images.unsplash.com/photo-1781637700433-b182946ddcef?auto=format&amp;fit=max&amp;w=1920&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Молитвенные барабаны"><figcaption><div class="kicker">2 мая  /  Сваямбху</div><h2>Над крышами Катманду</h2><p>Поднимемся к ступе на холме. У молитвенных барабанов задержимся, чтобы послушать рассказы местного гида.</p><a href="#may-2">Программа на 2 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
-<figure hidden><img src="https://images.unsplash.com/photo-1787948387150-63b06a9b2781?auto=format&amp;fit=max&amp;w=1920&amp;q=82" data-backup="images/practice.webp" loading="lazy" decoding="async" alt="Долина Катманду"><figcaption><div class="kicker">8 мая  /  Парпинг</div><h2>По тропе среди сосен</h2><p>Отправимся к Чампадеви. Остановимся там, где захочется ещё немного посмотреть на долину.</p><a href="#may-8">Программа на 8 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
-<figure hidden><img src="https://images.unsplash.com/photo-1778003586047-69c68f764af5?auto=format&amp;fit=max&amp;w=1920&amp;q=82" data-backup="images/himalaya.webp" loading="lazy" decoding="async" alt="Эверест на рассвете"><figcaption><div class="kicker">10 мая  /  Эверест  ·  За доплату</div><h2>Увидеть Эверест с воздуха</h2><p>Если позволит погода, можно полететь на вертолёте в район базового лагеря. Вылет зависит от разрешений, посадки в лагере нет.</p><a href="#may-10">Программа на 10 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
+<figure hidden><img src="https://neydohotel.com/wp-content/uploads/2026/07/Getting-here-1030x687.jpg" data-backup="images/practice.webp" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="Холмы у Нейдо, Парпинг"><figcaption><div class="kicker">8 мая  /  Парпинг</div><h2>По тропе среди сосен</h2><p>Отправимся к Чампадеви. Остановимся там, где захочется ещё немного посмотреть на долину.</p><a href="#may-8">Программа на 8 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
+<figure hidden><img src="https://images.unsplash.com/photo-1775707990710-c18a44fc519b?auto=format&amp;fit=max&amp;w=1920&amp;q=82" data-backup="images/stupa.webp" loading="lazy" decoding="async" alt="Площадь Дурбар в Бхактапуре"><figcaption><div class="kicker">3 мая  /  Бхактапур</div><h2>Во дворах неваров</h2><p>За резной дверью с шумной площади открывается тихий двор. Рядом с мастерскими на солнце сохнут целые ряды глиняных чаш.</p><a href="#may-3">Программа на 3 мая <span aria-hidden="true">↘</span></a></figcaption></figure>
 <div class="galbar"><output aria-live="polite" aria-atomic="true" aria-label="Номер кадра">01 / 05</output><div class="arrows" hidden>
 <button type="button" aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
 <button type="button" aria-label="Следующая фотография"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
@@ -282,7 +321,7 @@
 <div class="excluded"><h3>Оплачивается отдельно</h3><ul>
 <li>Международные билеты до Катманду и обратно.</li><li>Виза в Непал и медицинская страховка.</li><li>Личные расходы, чаевые и пожертвования.</li></ul>
 <h3>По желанию, за доплату</h3><ul><li>Одноместное размещение по запросу.</li>
-<li>Гончарная мастерская в Бхактапуре.</li><li>Посещение пещеры Асура с монахом.</li><li>Учение и медитация с буддийским монахом.</li><li>Консультации и процедуры в клинике тибетской медицины.</li><li>Вертолётная экскурсия к Эвересту 10 мая.</li></ul></div></div>
+<li>Гончарная мастерская в Бхактапуре.</li><li>Посещение пещеры Асура с монахом.</li><li>Учение и медитация с буддийским монахом.</li><li>Консультации и процедуры в клинике тибетской медицины.</li><li><a href="#everest">Вертолётная экскурсия к Эвересту 10 мая.</a></li></ul></div></div>
 </div></section>
 <section class="wrap faq" id="faq"><div class="ask"><h2>Перед <em>поездкой</em></h2><a class="link" href="https://t.me/vsemaya?text=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A3%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BE%20%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B8%20%D0%B2%20%D0%9D%D0%B5%D0%BF%D0%B0%D0%BB%201%E2%80%9311%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.%20" target="_blank" rel="noopener">Задать вопрос Андрею</a></div>
 <div>
@@ -300,9 +339,17 @@
 <div><h2>Едем в Непал?</h2><p>1–11 мая 2027 года</p>
 <a class="primary light" href="https://t.me/vsemaya?text=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%2C%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B5%D1%81%D1%82%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BA%D0%B5%20%D0%B2%20%D0%9D%D0%B5%D0%BF%D0%B0%D0%BB%201%E2%80%9311%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0." target="_blank" rel="noopener"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.9 3.44C18.15 4.49 6.38 9.25 2.4 11c-1.8.75-1.16 1.45-.45 1.68.95.31 2.96.96 4.2 1.29 1.2.32 1.75.1 2.52-.37 2.4-1.52 7.5-4.93 8.35-5.42.64-.37.88-.08.45.34L11 14.6c-.92.91-1.13 1.49.03 2.28l6.1 4.13c1.2.71 2 .36 2.3-1.11.38-1.86 2.08-12.08 2.63-15.12.18-1.07-.24-1.67-1.16-1.34Z"/></svg> Написать Андрею</a>
 <small>Уточните у Андрея в Telegram, свободны ли места по ранней цене.<br>До покупки билетов согласуйте время прилёта.</small>
+<button type="button" class="open-prints" aria-haspopup="dialog" aria-controls="prints" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5"/></svg>Открытки для сторис</button>
 </div>
 </section>
 </main>
+<dialog id="prints" aria-labelledby="print-name">
+<div class="print-head"><h2 id="print-name">Открытки для сторис</h2><button type="button" class="print-close" aria-label="Закрыть открытки">×</button></div>
+<div class="print-preview"><img alt="" id="print-frame" width="1080" height="1920" hidden><p role="status">Готовим открытку…</p></div>
+<div class="print-tabs" aria-label="Выбор открытки"><button type="button" aria-pressed="true">Катманду</button><button type="button" aria-pressed="false">Гималаи</button><button type="button" aria-pressed="false">Йога</button></div>
+<div class="print-tools"><a class="primary rust" id="save-print" hidden>Сохранить JPG</a><button type="button" id="copy-trip">Скопировать ссылку</button></div>
+<p class="copy-result" role="status" hidden></p>
+</dialog>
 <footer><div class="wide">
 <a href="https://shunyata-club.ru/" class="club" aria-label="Клуб путешествий Шуньята"><svg width="42" height="42" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="21" pathLength="100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 100" transform="rotate(-48 25 25)"/></svg><span>Шуньята<small>клуб путешествий</small></span></a>
 <a href="https://t.me/vsemaya" target="_blank" rel="noopener">@vsemaya</a>
