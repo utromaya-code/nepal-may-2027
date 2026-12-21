@@ -30,6 +30,18 @@
   showTime(0);
   times.closest('section').classList.add('interactive');
   times.hidden=false;
+  // Warm the other spreads only once the reader approaches the retreat.
+  if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+    const photos=new IntersectionObserver(rows=>{
+      if(!rows.some(row=>row.isIntersecting))return;
+      photos.disconnect();
+      chapters.forEach((part,i)=>part.querySelectorAll('img').forEach(img=>{
+        if(i)img.fetchPriority='low';
+        img.loading='eager';
+      }));
+    }, {rootMargin:'850px 0px'});
+    photos.observe(times.closest('section'));
+  }
 
   const locations=document.getElementById('locations');
   const strip=locations.querySelector('.places');

@@ -32,12 +32,12 @@
  @media screen {
   .hero{container-type:size;view-timeline-name:--cover}
   .sky{position:absolute;pointer-events:none;left:48%;top:54%;width:max(100cqw,176.71233cqh);height:max(100cqh,56.58915cqw);transform:translate(-48%,-54%);clip-path:polygon(0 0,100% 0,100.00% 65.62%,98.14% 65.75%,96.36% 65.07%,94.42% 63.70%,93.33% 64.25%,91.47% 63.15%,91.16% 62.33%,90.16% 62.19%,89.15% 61.23%,88.37% 61.10%,87.13% 62.88%,86.28% 62.33%,84.57% 59.86%,83.33% 60.00%,81.94% 60.68%,80.62% 59.86%,79.30% 58.63%,76.82% 55.48%,75.89% 54.11%,74.34% 52.74%,73.26% 53.97%,72.02% 54.25%,69.84% 56.99%,68.37% 58.77%,66.05% 58.49%,64.42% 57.53%,62.33% 57.40%,61.01% 56.44%,59.30% 54.38%,58.37% 54.11%,57.44% 53.29%,56.43% 52.74%,54.50% 50.27%,52.79% 48.90%,50.54% 49.32%,48.14% 49.18%,46.28% 48.22%,44.57% 46.03%,43.88% 45.34%,43.26% 45.07%,42.64% 43.97%,42.17% 43.84%,41.09% 42.74%,40.23% 41.64%,39.77% 41.37%,39.07% 40.14%,38.37% 39.18%,37.75% 39.59%,36.90% 40.00%,36.20% 39.86%,35.35% 38.77%,34.42% 39.59%,32.87% 41.23%,30.78% 41.51%,28.60% 40.14%,26.67% 39.86%,24.88% 41.64%,24.42% 41.64%,22.17% 44.38%,17.75% 45.34%,16.36% 46.85%,14.81% 48.49%,13.02% 49.73%,11.32% 50.14%,10.39% 51.37%,8.60% 51.64%,6.51% 52.33%,4.65% 48.63%,2.87% 46.44%,1.24% 43.97%,0.00% 44.11%)}
-  .sky .heading{top:calc(54% - 39cqh);left:calc(48% - 48cqw);width:100cqw}
-  .sky .heading h1{font-size:min(24.2cqw,34cqh,392px)}
+  .sky .heading{top:calc(54% - 41cqh);left:calc(48% - 48cqw);width:100cqw}
+  .sky .heading h1{font-size:min(24.2cqw,31.5cqh,392px)}
  }
  @media screen and (max-width:760px){
   .sky{left:39%;top:50%;transform:translate(-39%,-50%)}
-  .sky .heading{left:calc(39% - 39cqw);top:calc(50% - min(34cqh,11cqh + 29cqw))}
+  .sky .heading{left:calc(39% - 39cqw);top:calc(50% - min(34cqh,11cqh + 29cqw) - 14px)}
   .sky .heading h1{font-size:min(26cqw,22cqh)}
  }
  @media screen and (min-aspect-ratio:19/10) and (min-width:1000px){
@@ -84,7 +84,7 @@
 
 /* A double-page photo essay, with a single active part of the day. */
 .cloister{background:#59231f;color:#fff6e6}
-.retreat-layout{padding-block:clamp(72px,7vw,116px)}
+.retreat-layout{padding-block:clamp(56px,5vw,92px)}
 .dateline,.moments,.print-tabs,.print-tools{display:flex;align-items:center}
 .dateline{font:700 clamp(12px,.97vw,16px)/1.5 Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;gap:15px}
 .dateline span{display:inline-flex;align-items:center;gap:inherit}
@@ -95,10 +95,10 @@
 .cloister p:not(.dateline){max-width:53ch;text-wrap:pretty}
 .moment{margin-top:40px}
 .moment-art{position:relative;margin:0 0 6% 9%;touch-action:pan-y pinch-zoom}
-.moment-art figure:first-child{width:100%;aspect-ratio:.82;overflow:hidden}
+.moment-art figure:first-child{width:100%;aspect-ratio:.82;overflow:hidden;background:#4e1d15}
 .moment-art img{height:100%;object-position:center;display:block}
 .moment-art figure+figure{position:absolute;width:39%;left:-13%;bottom:-8%;transform:rotate(-6deg);box-shadow:0 8px 22px #26141142;aspect-ratio:4/5;border:clamp(5px,.55vw,10px) solid var(--paper);background:var(--paper)}
-#part-dawn .moment-art figure:first-child img{object-position:50% 42%}
+#part-dawn .moment-art figure:first-child img{object-position:50% 48%}
 #part-morning .moment-art figure:first-child img{object-position:50% 65%}
 #part-dusk .moment-art figure:first-child img{object-position:69% center}
 .moments{margin:24px 0;gap:clamp(17px,2.1vw,42px);border-bottom:1px solid #f8e6d358}
