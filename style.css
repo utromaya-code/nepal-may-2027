@@ -284,7 +284,7 @@ dialog li{margin-block:4px}
 .retreat .link{color:#ffce8c;border-color:#ffce8c99}
 .retreat .link:hover{border-color:currentColor}
 .retreat .asanas img{object-position:50% 77%;aspect-ratio:.96}
-.retreat .asanas img[src="images/practice.webp"]{object-position:center}
+
 .retreat .asanas figcaption{font-size:21px}
 .retreat .story h2{margin-bottom:24px}
 .stay{padding-bottom:0}
@@ -568,3 +568,12 @@ header nav a{padding-block:10px}
  .heading,.herofoot{position:static}h1{font-size:70px}.split,.schedule,.includes,.faq,.staylist{display:block}.wrap{width:100%;padding:15px 0;margin:0}.note,.daytext{margin-left:0}
  .retreat,.retreat p,.retreat em,.join,.cost{background:white;color:black}details{break-inside:avoid}summary{padding:10px 0}.daytext{padding:0 0 12px}h2{font-size:34px;margin:10px 0}h3{font-size:26px;margin:8px 0}.prices{padding:0} .prices strong{font-size:35px}.join>div{padding:30px}
 }
+
+#yoga .adelina-practice{margin:clamp(24px,3vw,42px) 0 0;width:min(100%,415px)}
+#yoga .adelina-practice img{width:100%;height:auto;aspect-ratio:1/1.13;display:block;object-fit:cover;object-position:50% 94%}
+#yoga .practice-links{display:flex;align-items:flex-start;flex-direction:column;gap:12px;margin-top:26px}
+#yoga .practice-links a{margin-top:0}
+#part-morning .moment-art figure+figure img{object-position:50% 74%}
+#may-8 img.dphoto{object-position:50% 68%}
+@media(max-width:760px){#yoga .adelina-practice{margin-inline:auto}}
+@media print{#yoga .adelina-practice,#yoga .practice-links{display:none}}
